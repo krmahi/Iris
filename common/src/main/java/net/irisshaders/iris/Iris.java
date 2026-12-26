@@ -36,6 +36,7 @@ import net.irisshaders.iris.shaderpack.option.values.OptionValues;
 import net.irisshaders.iris.shaderpack.programs.ProgramSet;
 import net.irisshaders.iris.uniforms.CapturedRenderingState;
 import net.irisshaders.iris.vertices.IrisVertexFormats;
+import net.irisshaders.iris.vertices.sodium.EntityToParticleVertexSerializer;
 import net.irisshaders.iris.vertices.sodium.EntityToTerrainVertexSerializer;
 import net.irisshaders.iris.vertices.sodium.GlyphExtVertexSerializer;
 import net.irisshaders.iris.vertices.sodium.IrisEntityToTerrainVertexSerializer;
@@ -137,6 +138,8 @@ public class Iris {
 			.registerSerializer(DefaultVertexFormat.ENTITY, IrisVertexFormats.ENTITY, new ModelToEntityVertexSerializer());
 		VertexSerializerRegistry.instance()
 			.registerSerializer(DefaultVertexFormat.PARTICLE, IrisVertexFormats.PARTICLE, new ParticleExtVertexSerializer());
+		VertexSerializerRegistry.instance()
+			.registerSerializer(DefaultVertexFormat.ENTITY, IrisVertexFormats.PARTICLE, new EntityToParticleVertexSerializer());
 
 		if (!IrisPlatformHelpers.getInstance().isModLoaded("distanthorizons")) {
 			loadShaderpack();
